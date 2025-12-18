@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tardigrade: The Cosmic Micro-Survivor</title>
+    <style>
+        :root {
+            --space-black: #020617;
+            --cosmic-blue: #1e3a8a;
+            --electric-indigo: #6366f1;
+            --nebula-glow: #22d3ee;
+            --starlight: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--space-black);
+            color: var(--starlight);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        #star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .level {
+            border: 1px solid var(--nebula-glow);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--nebula-glow);
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(to bottom, #fff, var(--electric-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 20px;
+        }
+
+        .section-card {
+            background: rgba(30, 58, 138, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 { 
+            color: var(--nebula-glow); 
+            font-size: 2rem; 
+            border-left: 4px solid var(--electric-indigo);
+            padding-left: 15px;
+        }
+
+        .image-container {
+            width: 100%;
+            border-radius: 15px;
+            margin: 25px 0;
+            overflow: hidden;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .image-container img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .vocab-item {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .vocab-item b { color: var(--nebula-glow); }
+
+        .fact-zone {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            border: 1px dashed var(--nebula-glow);
+        }
+
+        .btn-cosmic {
+            background: var(--electric-indigo);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--electric-indigo);
+        }
+
+        #fact-display {
+            margin-top: 20px;
+            font-style: italic;
+            height: 50px;
+        }
+
+        footer { text-align: center; opacity: 0.5; padding: 40px; }
+    </style>
+</head>
+<body>
+
+    <div id="star-field"></div>
+
+    <div class="container">
+        <header>
+            <h1>The Immortal Water Bear</h1>
+            <p>Exploring the microscopic alien living among us.</p>
+        </header>
+
+        <section class="section-card">
+            <h2>The Toughest Creature on Earth</h2>
+            <p>Tardigrades are microscopic animals with eight legs and a face that looks like a tiny vacuum cleaner. Though they are less than 1mm long, they are famous for being almost impossible to kill.</p>
+            <div class="image-container">
+                <img src="img/Tardigrade_shutterstock_535109380-718x523.jpg" alt="Tardigrade Close Up">
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2>Space Travelers</h2>
+            <p>In 2007, thousands of tardigrades were attached to a satellite and blasted into space. They were exposed to the vacuum and deadly radiation of the cosmos for 10 days. When they returned to Earth, they were still alive!</p>
+            <div class="image-container">
+                <img src="img/08TARD1-facebookJumbo.jpg" alt="Scientific View of Tardigrade">
+            </div>
+            <div class="vocab-grid">
+                <div class="vocab-item"><b>Vacuum:</b> A space with no air or matter.</div>
+                <div class="vocab-item"><b>Radiation:</b> Dangerous energy waves.</div>
+                <div class="vocab-item"><b>Exposed:</b> Left unprotected.</div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2>The Science of Survival</h2>
+            <p>When there is no water, the tardigrade dries out and turns into a "tun." In this state, it can survive for decades until it touches a single drop of water, at which point it "wakes up" and starts walking again.</p>
+            <div class="image-container">
+                <img src="img/sea-bears.jpg" alt="Tardigrade Environment">
+            </div>
+            <div class="fact-zone">
+                <button class="btn-cosmic" onclick="revealFact()">Get Mind-Blowing Fact</button>
+                <div id="fact-display"></div>
+            </div>
+        </section>
+
+        <footer>
+            Cosmic Biology &copy; 2025 | Intermediate English Module
+        </footer>
+    </div>
+
+    <script>
+        // Star background
+        const starField = document.getElementById('star-field');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.background = '#fff';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.borderRadius = '50%';
+            star.style.opacity = Math.random();
+            starField.appendChild(star);
+        }
+
+        const facts = [
+            "Tardigrades can survive being frozen at -272°C!",
+            "They can survive heat up to 150°C!",
+            "They have been on Earth for over 500 million years.",
+            "Some can survive 1,000 times more radiation than a human."
+        ];
+
+        function revealFact() {
+            const display = document.getElementById('fact-display');
+            display.innerText = facts[Math.floor(Math.random() * facts.length)];
+        }
+    </script>
+</body>
+</html>
